@@ -1,0 +1,5 @@
+[final] tied_across  lr 1.00e-04 seed   1: val 0.5898 train 0.6349 test 0.5845 ep 100 (422.4s)
+[final] tied_within  lr 1.00e-04 seed   2: val 0.5846 train 0.6282 test 0.5794 ep 99 (415.6s)
+[final] cnn          lr 3.00e-04 seed   2: val 0.8434 train 0.9103 test 0.8357 ep 100 (271.4s)
+[final] sparse       lr 1.00e-03 seed   2: val 0.5996 train 0.6485 test 0.5938 ep 100 (258.8s)
+[final done in 1916s]

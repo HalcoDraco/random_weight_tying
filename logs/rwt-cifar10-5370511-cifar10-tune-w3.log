@@ -1,0 +1,4 @@
+[tune] cnn          lr 3.00e-05 seed 100: val 0.6798 train 0.6877 ep 100 (269.2s)
+[tune] lcn          lr 1.00e-04 seed 100: val 0.7790 train 0.8445 ep 100 (1765.7s)
+[tune] lcn          lr 3.00e-03 seed 100: val 0.6576 train 0.6704 ep 100 (1316.3s)
+[tune done in 3372s]

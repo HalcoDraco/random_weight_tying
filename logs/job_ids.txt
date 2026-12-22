@@ -1,0 +1,2 @@
+gesture=5370509 cifar=5370510,5370511
+cifar10 extension job=5371247 (adds lr 1e-5 to the grid)

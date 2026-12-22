@@ -1,0 +1,35 @@
+GPU 0: NVIDIA H100 (UUID: GPU-cf431726-539d-0d7a-0e49-18c70c3a5ccb)
+  MIG 2g.24gb     Device  0: (UUID: MIG-f5e79de0-8bb2-529d-b1c9-c6ed99cc2a99)
+mar 22 déc 2026 17:05:47 CET
+## Weight counts: cifar10
+
+CNN: training weights T = 211,808, inference weights I = 18,454,912 (ratio I/T = 87.13)
+MLP widths matched to T: [3072, 65, 65, 65, 65, 10];  matched to I: [3072, 2019, 2019, 2019, 2019, 10]
+
+| model | architecture | training weights | inference weights | biases | norm params | Δtrain vs CNN | Δinfer vs CNN |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2  CNN | conv2d k3 ch[32, 64, 64, 128] stride[1, 2, 1, 2] + dense head | 211,808 | 18,454,912 | 73,738 | 0 | +0.00% ✓ | +0.00% ✓ |
+| 1  MLP (= training weights) | widths 3072-65-65-65-65-10 | 213,005 | 213,005 | 270 | 0 | +0.57% ✓ | -98.85% |
+| 1  MLP (= inference weights) | widths 3072-2019-2019-2019-2019-10 | 18,451,641 | 18,451,641 | 8,086 | 0 | +8611.49% | -0.02% ✓ |
+| 3  MLP, random tying within layer | widths 3072-2019-2019-2019-2019-10 | 211,809 | 18,451,641 | 8,086 | 0 | +0.00% ✓ | -0.02% ✓ |
+| 4  MLP, random tying across layers | widths 3072-2019-2019-2019-2019-10 | 211,809 | 18,451,641 | 8,086 | 0 | +0.00% ✓ | -0.02% ✓ |
+| 5  Random sparse MLP | widths 3072-2019-2019-2019-2019-10 | 211,809 | 211,809 | 8,086 | 0 | +0.00% ✓ | -98.85% |
+| 6  Locally connected | local2d k3 ch[32, 64, 64, 128] stride[1, 2, 1, 2] + dense head | 18,454,912 | 18,454,912 | 73,738 | 0 | +8613.04% | +0.00% ✓ |
+
+✓ = matched quantity (must be within 2% of the CNN)
+
+verified: cnn conv layers' dense-equivalent non-zeros == counted inference weights
+verified: lcn conv layers' dense-equivalent non-zeros == counted inference weights
+2% CHECK: PASSED
+[counts done in 7s]
+tune done
+mar 22 déc 2026 17:26:18 CET
+cnn          best lr 3.00e-04  (val 0.8376)
+mlp_t        best lr 3.00e-04  (val 0.5418)
+mlp_i        best lr 3.00e-05  (val 0.6414)
+tied_within  best lr 1.00e-04  (val 0.5832)
+tied_across  best lr 1.00e-04  (val 0.5922)
+sparse       best lr 1.00e-03  (val 0.6008)
+lcn          best lr 3.00e-04  (val 0.8008)
+[select done in 0s]
+[2026-12-22T17:26:52.513] error: *** JOB 5371247 ON kh065 CANCELLED AT 2026-12-22T17:26:52 DUE to SIGNAL Terminated ***

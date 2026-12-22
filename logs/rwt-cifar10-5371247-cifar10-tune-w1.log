@@ -1,0 +1,2 @@
+[tune] lcn          lr 1.00e-05 seed 100: val 0.6320 train 0.6373 ep 100 (1197.3s)
+[tune done in 1206s]

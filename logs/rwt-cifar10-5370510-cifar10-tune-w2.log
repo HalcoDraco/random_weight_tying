@@ -1,0 +1,7 @@
+[tune] tied_across  lr 3.00e-05 seed 100: val 0.5548 train 0.5735 ep 100 (419.5s)
+[tune] tied_within  lr 1.00e-04 seed 100: val 0.5832 train 0.6384 ep 100 (416.2s)
+[tune] tied_within  lr 3.00e-04 seed 100: val 0.5732 train 0.6376 ep 100 (419.5s)
+[tune] mlp_t        lr 3.00e-04 seed 100: val 0.5418 train 0.5578 ep 73 (39.0s)
+[tune] lcn          lr 1.00e-03 seed 100: val 0.7450 train 0.7932 ep 73 (1299.1s)
+[tune] sparse       lr 1.00e-02 seed 100: val 0.5562 train 0.5762 ep 96 (226.5s)
+[tune done in 3410s]
